@@ -27,8 +27,9 @@ h2{font-size:26px;padding-top:12px}ul{list-style:none;padding:0;margin:6px 0 18p
 #head{position:absolute;left:18%;top:0;bottom:0;width:4px;background:var(--ink)}#tab{display:none;width:100%}.tab #lane{height:auto}.tab #track,.tab #head{display:none}.tab #tab{display:block}details p{margin-top:6px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
 .ctl{padding-block:14px 30px;display:grid;gap:14px}.seg{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}.seg button{flex:1;border:0;border-radius:0;padding-inline:6px}
 .shapes{display:grid;gap:10px}.shapes div{display:flex;gap:10px;overflow-x:auto}.shapes figure{margin:0;text-align:center;font-weight:800;flex:none}.shapes svg{width:62px;height:76px;display:block}.shapes .a{color:var(--p1)}.shapes .b{color:var(--p2)}.v1 .shapes .b,.v2 .shapes .a{display:none}
+.bar #pp{margin-left:auto;background:var(--on);color:var(--sun);min-width:96px}#go{padding:8px 12px}#go button{gap:10px;width:100%;min-height:56px;font-size:22px;font-weight:800;background:var(--sun);color:var(--on);border-color:var(--sun)}
 #msg{padding:10px 14px;background:var(--now);font-weight:600}
-@media(min-width:900px){#vid{max-height:50vh}}
+@media(min-width:900px){#stage{display:grid;grid-template-columns:3fr 2fr}#vid{max-height:44vh;height:44vh;aspect-ratio:auto}#lane{grid-column:1/-1}.v1 .pl strong,.v2 .pl strong{font-size:110px}#go button{max-width:none}}@media(max-height:640px){#stage{position:relative}}
 @media(orientation:landscape) and (max-height:500px){#stage{display:grid;grid-template-columns:1fr 1fr;position:relative}#vid{height:100%;max-height:none}#lane{grid-column:1/-1}.bar{padding-block:4px}.pl{padding-block:6px}.pl strong{font-size:38px}.pl svg{width:58px;height:71px}.v1 .pl strong,.v2 .pl strong{font-size:84px}.v1 .pl svg,.v2 .pl svg{width:98px;height:120px}}
 </style></head><body>
 <main id="home"><header><div class="in"><div><h1>Two Guitars</h1><p>You sing, you play. The music and the words are already on.</p></div>
@@ -40,13 +41,13 @@ h2{font-size:26px;padding-top:12px}ul{list-style:none;padding:0;margin:6px 0 18p
 <circle r="22" cy="-4" fill="#fff"/><circle r="17" cy="-4" fill="#231815"/><rect x="-8" y="-64" width="16" height="46" fill="#3b2018"/><rect x="-24" y="48" width="48" height="9" rx="3" fill="#231815"/>
 <path d="M-5-172V52M-3-172V52M-1-172V52M1-172V52M3-172V52M5-172V52" stroke="#fff" stroke-width=".7"/><path d="M-8-150H8M-8-130H8M-8-112H8M-8-95H8M-8-80H8" stroke="#fff9" stroke-width="1.5"/></g></defs>
 <g transform="translate(96 160) rotate(-20)" style="color:#c92f14"><use href="#g"/></g><g transform="translate(212 168) rotate(18)" style="color:#1450b8"><use href="#g"/></g></svg></div></header><div class="in"><div id="link"></div><div id="list"></div></div></main>
-<main id="song" hidden><div class="bar"><button id="back">Songs</button><b id="ttl"></b></div>
-<div id="stage"><div id="vid"></div><div><p id="msg" hidden></p><div id="now"></div></div><div id="lane"><div id="track"></div><div id="head"></div><canvas id="tab" role="img" aria-label="Moving tab: which string to pick, at which fret, and when"></canvas></div></div>
+<main id="song" hidden><div class="bar"><button id="back">Songs</button><b id="ttl"></b><button id="pp" data-p="1" hidden>Pause</button></div>
+<div id="stage"><div id="vid"></div><div><div id="go"><button data-p="1"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg>Play</button></div><p id="msg" hidden></p><div id="now"></div></div><div id="lane"><div id="track"></div><div id="head"></div><canvas id="tab" role="img" aria-label="Moving tab: which string to pick, at which fret, and when"></canvas></div></div>
 <div class="in ctl"><div class="seg" role="group" aria-label="Whose chords to show"><button data-v="0">Both</button><button data-v="1">Player 1</button><button data-v="2">Player 2</button></div>
 <div><div class="seg" role="group" aria-label="What moves under the video"><button data-m="0">Chords</button><button data-m="1">Easy tab</button><button data-m="2">Full tab</button></div>
 <details id="how"><summary>How to read the tab</summary><p>Each line is a string. The top line is the thinnest one, closest to the floor. A number is the fret to press, counted from the capo, and 0 is an open string. Pick each number when it reaches the thick line. Hold the chord shape the whole time: your thumb picks the lower three lines and your fingers pick the upper three.</p></details></div>
 <div><h3>Chords you need</h3><div class="shapes" id="shapes"></div></div>
-<div id="mine"><h3>Speed</h3><div class="row" id="rates"><button data-r="0.5">Half</button><button data-r="0.75">Slower</button><button data-r="1">Normal</button></div></div>
+<div id="mine"><div class="row" style="margin-bottom:14px"><button data-s="0">Start over</button><button data-s="-10">Back 10 seconds</button><button data-s="10">Forward 10 seconds</button></div><h3>Speed</h3><div class="row" id="rates"><button data-r="0.5">Half</button><button data-r="0.75">Slower</button><button data-r="1">Normal</button></div></div>
 <div><h3>Chords change too early or too late?</h3><div class="row"><button data-n="-0.1">Change sooner</button><button data-n="0.1">Change later</button><span class="soft" id="nud"></span></div></div>
 <p class="soft" id="note"></p></div></main>
 <script src="songs.js"></script>
@@ -70,9 +71,12 @@ function api(){return ready=ready||new Promise((ok,no)=>{window.onYouTubeIframeA
 const say=t=>{$('msg').hidden=!t;$('msg').textContent=t||''};
 async function load(s){try{await api()}catch{return say('YouTube did not load. Check the internet connection, then open the song again.')}if(cur!=s)return;
  if(yt){try{yt.destroy()}catch{}yt=null}$('vid').innerHTML='<div id="yt"></div>';const me=net.follow;
- const p=new YT.Player('yt',{videoId:s.v,playerVars:{playsinline:1,rel:0,controls:me?0:1,mute:me?1:0,disablekb:me?1:0},events:{onReady:()=>{if(cur!=s)return;yt=p;if(net.follow){p.mute();chase()}},
-  onStateChange:e=>{if(cur!=s||net.follow)return;tick();net.send();if(e.data==1)say('');keep(e.data==1)},
+ const p=new YT.Player('yt',{videoId:s.v,playerVars:{playsinline:1,rel:0,controls:0,fs:0,iv_load_policy:3,mute:me?1:0,disablekb:me?1:0},events:{onReady:()=>{if(cur!=s)return;yt=p;if(net.follow){p.mute();chase()}},
+  onStateChange:e=>{if(cur!=s)return;if(e.data==1)try{p.unloadModule('captions')}catch{}if(net.follow)return;tick();btn(e.data);net.send();if(e.data==1)say('');keep(e.data==1)},
   onError:e=>say(e.data==101||e.data==150?'The owner of this video has stopped it from playing here. Tell Claude which song and it can be swapped.':'This video did not play (error '+e.data+'). Try opening the song again.')}})}
+/* our own Play button; some phones only let the first play start from a tap on the video itself */
+let begun=false,tapT=0;function btn(st){const on=st==1||st==3;if(st==1){begun=true;clearTimeout(tapT)}$('go').hidden=begun||net.follow;$('pp').hidden=!begun||net.follow;$('pp').textContent=on?'Pause':'Play'}
+function press(){if(!yt?.playVideo)return say('The video is still loading. Try again in a moment.');const st=yt.getPlayerState();if(st==1||st==3)return yt.pauseVideo();yt.unMute?.();yt.playVideo();clearTimeout(tapT);const s=cur;tapT=setTimeout(()=>{if(cur==s&&yt&&![1,3].includes(yt.getPlayerState()))say('If nothing is playing, tap the video once. After that, the buttons here work.')},2500)}
 let lock=null;function keep(on){try{if(on&&!lock)navigator.wakeLock?.request('screen').then(l=>{lock=l;l.onrelease=()=>lock=null},()=>{});if(!on)lock?.release()}catch{}}
 /* the player reports its time only a few times a second, so run our own clock between reports */
 function tick(){if(net.follow||!yt?.getCurrentTime)return;const t=yt.getCurrentTime(),n=performance.now(),play=yt.getPlayerState()==1,rate=yt.getPlaybackRate();
@@ -84,7 +88,7 @@ function open(s){cur=s;idx=-2;base={t:0,at:0,rate:1,play:false};last=-1;nudge=ge
  const px=PX();s.px=px;$('track').innerHTML=s.c.map(([t,c],i)=>{const e=s.c[i+1]?.[0]??s.end;return c?`<div class="c" style="left:${t*px}px;width:${(e-t)*px}px"><i>${nm(c,s.k[0])}</i><i>${nm(c,s.k[1])}</i></div>`:`<div class="c" style="left:${t*px}px;width:${(e-t)*px}px"></div>`}).join('');
  const u=[...new Set(s.c.map(x=>x[1]).filter(Boolean))];$('shapes').innerHTML=['a','b'].map((q,p)=>`<div class="${q}">${u.map(c=>nm(c,s.k[p])).map(n=>`<figure>${dia(n)}${n}</figure>`).join('')}</div>`).join('');
  $('note').textContent=(s.up?'Near the end this song goes up, and the app tells you when to move both capos up one fret. ':'')+(s.sing?'The singer is on this recording, because we found no karaoke version. ':'')+'The chords were worked out from this video by computer and simplified, so trust your ears if one sounds wrong. Video by '+s.by+' on YouTube.';
- $('mine').hidden=!!net.follow;notes();look();show();load(s);cancelAnimationFrame(raf);loop()}
+ $('mine').hidden=!!net.follow;begun=false;clearTimeout(tapT);btn(-1);notes();look();show();load(s);cancelAnimationFrame(raf);loop()}
 function show(){document.body.className='v'+view+(mode?' tab':'');$('how').hidden=!mode;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==mode));if(cur)size();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==view));$('nud').textContent=nudge?`${Math.abs(nudge).toFixed(1)} seconds ${nudge<0?'sooner':'later'}`:'';document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r==base.rate))}
 function at(t){const c=cur.c;let i=-1;while(i+1<c.length&&c[i+1][0]<=t+.02)i++;return i}
 function look(){const t=time()-nudge,i=at(t),s=cur;$('track').style.transform=`translateX(${innerWidth*.18-t*s.px}px)`;
@@ -136,6 +140,8 @@ function draw(){const s=net.state,url=location.origin+location.pathname+'?join='
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.l=='host')net.host();if(d.l=='stop')net.stop();if(d.l=='code'){$('jf').hidden=false;$('jc').focus()}
  if(d.l=='share'){const url=location.origin+location.pathname+'?join='+net.code;try{if(navigator.share)await navigator.share({title:'Two Guitars',url});else{await navigator.clipboard.writeText(url);b.textContent='Link copied'}}catch{}}
+ if(d.p)press();
+ if(d.s&&yt?.seekTo){const t=+d.s?Math.max(0,yt.getCurrentTime()+ +d.s):0;yt.seekTo(t,true);if(!+d.s)yt.playVideo();scrollTo(0,0)}
  if(d.v){view=+d.v;put('v',view);show()}
  if(d.m){mode=+d.m;put('m',mode);notes();show()}
  if(d.r&&yt?.setPlaybackRate){yt.setPlaybackRate(+d.r);setTimeout(()=>{tick();show()},300)}
