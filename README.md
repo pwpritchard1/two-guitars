@@ -1,6 +1,6 @@
 # Two Guitars
 
-A small web app for two people playing guitar and singing together. The official YouTube player shows a karaoke video (music and words), and the page shows each player's chords in time with it.
+A small web app for two people playing guitar and singing together. The official YouTube player shows a karaoke video (music and words), and the page shows each player's chords and picking tab in time with it.
 
 - `index.html`: the whole app
 - `songs.js`: song list, video ids, capos and chord times

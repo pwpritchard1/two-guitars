@@ -24,12 +24,12 @@ h2{font-size:26px;padding-top:12px}ul{list-style:none;padding:0;margin:6px 0 18p
 .pl small{grid-column:1/-1;font-weight:800;font-size:15px}.pl strong{font-weight:800;font-size:clamp(38px,11.5vw,84px);line-height:1.05}.pl svg{width:70px;height:86px}.pl .nx{grid-column:1/-1;font-weight:600;font-size:17px;color:var(--ink)}.pl .nx b{font-size:22px;font-weight:800}
 .v1 .b,.v2 .a{display:none}.v1 #now,.v2 #now{grid-template-columns:1fr}.v1 .pl,.v2 .pl{padding-inline:20px}.v1 .pl strong,.v2 .pl strong{font-size:clamp(84px,27vw,150px)}.v1 .pl svg,.v2 .pl svg{width:124px;height:152px}.v1 .nx,.v2 .nx{font-size:20px}.v1 .nx b,.v2 .nx b{font-size:32px}
 #lane{position:relative;height:74px;overflow:hidden;border-block:2px solid var(--line)}#track{position:absolute;inset:0 auto 0 0;will-change:transform}.c{position:absolute;top:0;bottom:0;border-left:2px solid var(--line);padding:6px 0 0 6px;font-weight:800;font-size:22px;line-height:1.35;white-space:nowrap;overflow:hidden}.c i{font-style:normal;display:block;color:var(--p1)}.c i+i{color:var(--p2)}.c.on{background:var(--now)}.v1 .c i+i,.v2 .c i:first-child{display:none}.v1 .c i,.v2 .c i+i{font-size:32px;line-height:1.7}
-#head{position:absolute;left:18%;top:0;bottom:0;width:4px;background:var(--ink)}#lane.short{height:74px}
+#head{position:absolute;left:18%;top:0;bottom:0;width:4px;background:var(--ink)}#tab{display:none;width:100%}.tab #lane{height:auto}.tab #track,.tab #head{display:none}.tab #tab{display:block}details p{margin-top:6px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
 .ctl{padding-block:14px 30px;display:grid;gap:14px}.seg{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}.seg button{flex:1;border:0;border-radius:0;padding-inline:6px}
 .shapes{display:grid;gap:10px}.shapes div{display:flex;gap:10px;overflow-x:auto}.shapes figure{margin:0;text-align:center;font-weight:800;flex:none}.shapes svg{width:62px;height:76px;display:block}.shapes .a{color:var(--p1)}.shapes .b{color:var(--p2)}.v1 .shapes .b,.v2 .shapes .a{display:none}
 #msg{padding:10px 14px;background:var(--now);font-weight:600}
 @media(min-width:900px){#vid{max-height:50vh}}
-@media(orientation:landscape) and (max-height:500px){#stage{display:grid;grid-template-columns:1fr 1fr}#vid{height:100%;max-height:none}#lane{grid-column:1/-1}.bar{padding-block:4px}.pl{padding-block:6px}.pl strong{font-size:38px}.pl svg{width:58px;height:71px}.v1 .pl strong,.v2 .pl strong{font-size:84px}.v1 .pl svg,.v2 .pl svg{width:98px;height:120px}}
+@media(orientation:landscape) and (max-height:500px){#stage{display:grid;grid-template-columns:1fr 1fr;position:relative}#vid{height:100%;max-height:none}#lane{grid-column:1/-1}.bar{padding-block:4px}.pl{padding-block:6px}.pl strong{font-size:38px}.pl svg{width:58px;height:71px}.v1 .pl strong,.v2 .pl strong{font-size:84px}.v1 .pl svg,.v2 .pl svg{width:98px;height:120px}}
 </style></head><body>
 <main id="home"><header><div class="in"><div><h1>Two Guitars</h1><p>You sing, you play. The music and the words are already on.</p></div>
 <svg viewBox="20 0 265 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><g id="g">
@@ -41,8 +41,10 @@ h2{font-size:26px;padding-top:12px}ul{list-style:none;padding:0;margin:6px 0 18p
 <path d="M-5-172V52M-3-172V52M-1-172V52M1-172V52M3-172V52M5-172V52" stroke="#fff" stroke-width=".7"/><path d="M-8-150H8M-8-130H8M-8-112H8M-8-95H8M-8-80H8" stroke="#fff9" stroke-width="1.5"/></g></defs>
 <g transform="translate(96 160) rotate(-20)" style="color:#c92f14"><use href="#g"/></g><g transform="translate(212 168) rotate(18)" style="color:#1450b8"><use href="#g"/></g></svg></div></header><div class="in"><div id="link"></div><div id="list"></div></div></main>
 <main id="song" hidden><div class="bar"><button id="back">Songs</button><b id="ttl"></b></div>
-<div id="stage"><div id="vid"></div><div><p id="msg" hidden></p><div id="now"></div></div><div id="lane"><div id="track"></div><div id="head"></div></div></div>
+<div id="stage"><div id="vid"></div><div><p id="msg" hidden></p><div id="now"></div></div><div id="lane"><div id="track"></div><div id="head"></div><canvas id="tab" role="img" aria-label="Moving tab: which string to pick, at which fret, and when"></canvas></div></div>
 <div class="in ctl"><div class="seg" role="group" aria-label="Whose chords to show"><button data-v="0">Both</button><button data-v="1">Player 1</button><button data-v="2">Player 2</button></div>
+<div><div class="seg" role="group" aria-label="What moves under the video"><button data-m="0">Chords</button><button data-m="1">Easy tab</button><button data-m="2">Full tab</button></div>
+<details id="how"><summary>How to read the tab</summary><p>Each line is a string. The top line is the thinnest one, closest to the floor. A number is the fret to press, counted from the capo, and 0 is an open string. Pick each number when it reaches the thick line. Hold the chord shape the whole time: your thumb picks the lower three lines and your fingers pick the upper three.</p></details></div>
 <div><h3>Chords you need</h3><div class="shapes" id="shapes"></div></div>
 <div id="mine"><h3>Speed</h3><div class="row" id="rates"><button data-r="0.5">Half</button><button data-r="0.75">Slower</button><button data-r="1">Normal</button></div></div>
 <div><h3>Chords change too early or too late?</h3><div class="row"><button data-n="-0.1">Change sooner</button><button data-n="0.1">Change later</button><span class="soft" id="nud"></span></div></div>
@@ -82,14 +84,31 @@ function open(s){cur=s;idx=-2;base={t:0,at:0,rate:1,play:false};last=-1;nudge=ge
  const px=PX();s.px=px;$('track').innerHTML=s.c.map(([t,c],i)=>{const e=s.c[i+1]?.[0]??s.end;return c?`<div class="c" style="left:${t*px}px;width:${(e-t)*px}px"><i>${nm(c,s.k[0])}</i><i>${nm(c,s.k[1])}</i></div>`:`<div class="c" style="left:${t*px}px;width:${(e-t)*px}px"></div>`}).join('');
  const u=[...new Set(s.c.map(x=>x[1]).filter(Boolean))];$('shapes').innerHTML=['a','b'].map((q,p)=>`<div class="${q}">${u.map(c=>nm(c,s.k[p])).map(n=>`<figure>${dia(n)}${n}</figure>`).join('')}</div>`).join('');
  $('note').textContent=(s.up?'Near the end this song goes up, and the app tells you when to move both capos up one fret. ':'')+(s.sing?'The singer is on this recording, because we found no karaoke version. ':'')+'The chords were worked out from this video by computer and simplified, so trust your ears if one sounds wrong. Video by '+s.by+' on YouTube.';
- $('mine').hidden=!!net.follow;look();show();load(s);cancelAnimationFrame(raf);loop()}
-function show(){document.body.className='v'+view;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==view));$('nud').textContent=nudge?`${Math.abs(nudge).toFixed(1)} seconds ${nudge<0?'sooner':'later'}`:'';document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r==base.rate))}
+ $('mine').hidden=!!net.follow;notes();look();show();load(s);cancelAnimationFrame(raf);loop()}
+function show(){document.body.className='v'+view+(mode?' tab':'');$('how').hidden=!mode;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==mode));if(cur)size();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==view));$('nud').textContent=nudge?`${Math.abs(nudge).toFixed(1)} seconds ${nudge<0?'sooner':'later'}`:'';document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r==base.rate))}
 function at(t){const c=cur.c;let i=-1;while(i+1<c.length&&c[i+1][0]<=t+.02)i++;return i}
 function look(){const t=time()-nudge,i=at(t),s=cur;$('track').style.transform=`translateX(${innerWidth*.18-t*s.px}px)`;
  if(s.up){const w=t>s.up-6&&t<s.up+6?'The song goes up here. Move both capos up one fret.':'';if(w!=look.w){look.w=w;say(w)}}
  if(i!==idx){$('track').children[idx]?.classList.remove('on');$('track').children[i]?.classList.add('on');idx=i;let j=i;while(j<s.c.length&&!(j>=0&&s.c[j][1]))j++;const c=s.c[j]?.[1],early=j!=i;let n=j+1;while(n<s.c.length&&!s.c[n][1])n++;const x=early?c:s.c[n]?.[1];
   $('now').innerHTML=[0,1].map(p=>{const a=c&&nm(c,s.k[p]);return`<div class="pl ${'ab'[p]}"><small>Player ${p+1}, ${capo(s.k[p]+lift(s,t))}</small>${a?`<strong>${a}</strong>${dia(a)}`:'<strong>End</strong>'}<span class="nx">${early?'Starts in <b class="cd"></b>':x?`Next <b>${nm(x,s.k[p])}</b> <span class="cd"></span>`:'&nbsp;'}</span></div>`}).join('');look.to=early?s.c[j]?.[0]:s.c[n]?.[0]}
- if(look.to!=null){const left=Math.max(0,look.to-t),b=Math.ceil(left/s.b-.05),w=b>0&&b<99?(look.to-t>0?`in ${b} beat${b==1?'':'s'}`:''):'';document.querySelectorAll('.cd').forEach(e=>{const v=e.tagName=='B'?w.replace('in ',''):w;if(e.textContent!=v)e.textContent=v})}}
+ if(look.to!=null){const left=Math.max(0,look.to-t),b=Math.ceil(left/s.b-.05),w=b>0&&b<99?(look.to-t>0?`in ${b} beat${b==1?'':'s'}`:''):'';document.querySelectorAll('.cd').forEach(e=>{const v=e.tagName=='B'?w.replace('in ',''):w;if(e.textContent!=v)e.textContent=v})}
+ if(mode)paint(t)}
+/* ---------- the tab: our own picking patterns, laid over each chord shape ----------
+R = lowest string of the shape, F = the bass string next to it, 3 2 1 = third, second and first string; one entry per step, eight steps to a bar */
+const PAT=[[ ['R','','3','','2','','1',''], ['R','','','','321','','',''] ],[ ['R','3','2','1','F','3','2','3'], ['R1','','2','3','F1','','2','3'] ]];
+let mode=get('m',1),tabs=[[],[]],bars=[];
+function notes(){const s=cur;tabs=[[],[]];bars=[];if(!mode)return;const st=s.b<.47?s.b:s.b/2;
+ s.c.forEach(([t,c],i)=>{const e=s.c[i+1]?.[0]??s.end;if(!c)return;const n=Math.max(1,Math.round((e-t)/st)),d=(e-t)/n;
+  for(let j=0;j<n;j+=8)bars.push([t+j*d,j?'':c]);
+  [0,1].forEach(p=>{const f=[...F[nm(c,s.k[p])]],R=f.findIndex(x=>x!='x'),pat=PAT[mode-1][p];for(let j=0;j<n;j++)for(const q of pat[j%8]){const g=q=='R'?R:q=='F'?(R<2?R+1:R==2?3:R):6-q;tabs[p].push([t+j*d,g,f[g],d])}})})}
+let cv=null;function size(){if(!mode)return cv=null;const el=$('tab'),w=$('lane').clientWidth,one=view>0,low=innerHeight<500,g=one?(low?14:18):low?9:12,top=one?34:26,ht=top+5*g+(one?18:12),H=one?ht:2*ht,z=Math.min(3,devicePixelRatio||1);el.style.height=H+'px';el.width=w*z;el.height=H*z;
+ const col=q=>getComputedStyle(q).color,line=getComputedStyle($('lane')).borderTopColor,pl=[...document.querySelectorAll('#now .pl')];cv={x:el.getContext('2d'),w,H,g,top,ht,one,z,line,ink:col(document.body),bg:getComputedStyle(document.body).backgroundColor,p:pl.map(col),px:Math.max(70,(one?30:26)/((cur.b<.47?cur.b:cur.b/2)*(mode==1?2:1)))};paint(time()-nudge)}
+function paint(t){if(!cv)return;const{x,w,H,g,top,ht,z,px}=cv,X=v=>w*.18+(v-t)*px,lo=t-w*.2/px,hi=t+w/px,fs=Math.min(19,g+4);x.setTransform(z,0,0,z,0,0);x.clearRect(0,0,w,H);x.textAlign='center';x.textBaseline='middle';
+ (cv.one?[view-1]:[0,1]).forEach((p,r)=>{const y0=r*ht+top;x.strokeStyle=cv.line;x.lineWidth=1.5;x.beginPath();for(let i=0;i<6;i++){x.moveTo(0,y0+i*g);x.lineTo(w,y0+i*g)}for(const[a]of bars)if(a>=lo&&a<=hi){const q=X(a)-fs*.8;x.moveTo(q,y0);x.lineTo(q,y0+5*g)}x.stroke();
+  x.fillStyle=cv.p[p];x.textAlign='left';x.font=`800 ${cv.one?24:18}px Figtree,system-ui,sans-serif`;for(const[a,c]of bars)if(c&&a>=lo-2&&a<=hi)x.fillText(nm(c,cur.k[p]),X(a)-fs*.4,y0-top/2-3);x.textAlign='center';
+  x.fillStyle=cv.ink;x.fillRect(w*.18-1.5,y0-6,3,5*g+12);x.font=`800 ${fs}px Figtree,system-ui,sans-serif`;
+  for(const[a,s,f,d]of tabs[p]){if(a<lo)continue;if(a>hi)break;const q=X(a),y=y0+(5-s)*g,on=t>=a-.03&&t<a+Math.max(d,.22),old=!on&&t>a;x.globalAlpha=old?.35:1;x.fillStyle=on?cv.p[p]:cv.bg;x.beginPath();x.arc(q,y,on?fs*.72:fs*.52,0,7);x.fill();x.fillStyle=on?cv.bg:cv.p[p];x.fillText(f,q,y+1);x.globalAlpha=1}})}
+addEventListener('resize',()=>{if(cur)size()});document.fonts?.ready.then(()=>{if(cur)size()});matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>{if(cur)size()});
 let nTick=0;function loop(){if(!cur)return;if(++nTick%6==0){const r=base.rate;tick();if(r!=base.rate)show()}look();raf=requestAnimationFrame(loop)}
 /* ---------- two phones: one plays the sound, the other follows with its own picture, muted ---------- */
 const CH='BCDFGHJKLMNPQRSTVWXZ23456789',PRE='two-guitars-pw-';
@@ -118,6 +137,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(d.l=='host')net.host();if(d.l=='stop')net.stop();if(d.l=='code'){$('jf').hidden=false;$('jc').focus()}
  if(d.l=='share'){const url=location.origin+location.pathname+'?join='+net.code;try{if(navigator.share)await navigator.share({title:'Two Guitars',url});else{await navigator.clipboard.writeText(url);b.textContent='Link copied'}}catch{}}
  if(d.v){view=+d.v;put('v',view);show()}
+ if(d.m){mode=+d.m;put('m',mode);notes();show()}
  if(d.r&&yt?.setPlaybackRate){yt.setPlaybackRate(+d.r);setTimeout(()=>{tick();show()},300)}
  if(d.n){nudge=Math.round((nudge+ +d.n)*10)/10;put('n-'+cur.id,nudge);show()}
  if(b.id=='back'){if(net.follow){net.stop()}location.hash=''}});
