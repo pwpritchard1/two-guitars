@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Two Guitars</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Two Guitars"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1512);--ink:light-dark(#231815,#fbf1ea);--soft:light-dark(#6a5a54,#c2b0a6);--line:light-dark(#e6dcd7,#43362f);--sun:#ffc72c;--on:#231815;--p1:light-dark(#c92f14,#ff8a6b);--p2:light-dark(#1450b8,#8db8ff);--t1:light-dark(#ffe9e3,#46211a);--t2:light-dark(#e4eeff,#1a2c4d);--now:light-dark(#fff0b8,#5a4508)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.1}
+button,.btn{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+.main,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--p2);outline-offset:2px}
+input{font:600 20px Figtree,system-ui,sans-serif;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:48px;padding:8px 12px;width:9em;letter-spacing:.12em;text-transform:uppercase}
+.in{max-width:900px;margin:auto;padding-inline:16px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.soft{color:var(--soft);font-size:15px}
+header{background:var(--sun);color:var(--on);overflow:hidden}header .in{display:grid;grid-template-columns:3fr 2fr;gap:8px;align-items:center}header h1{font-size:clamp(38px,11vw,64px)}header p{margin-top:8px}header svg{width:100%;height:190px;display:block}
+#link{padding-block:16px}#link p{margin-block:6px 12px}.code{font:800 40px/1.1 Figtree;letter-spacing:.14em}
+h2{font-size:26px;padding-top:12px}ul{list-style:none;padding:0;margin:6px 0 18px}li a{display:block;padding:12px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;min-height:60px}li b{display:block;font-size:19px;line-height:1.25}li a:hover b{text-decoration:underline}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--sun);color:var(--on)}.bar button{color:var(--on);border-color:var(--on);flex:none}.bar b{font-size:18px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stage{position:sticky;top:0;z-index:2;background:var(--bg)}#vid{background:#000;width:100%;aspect-ratio:16/9;max-height:56vh;min-height:200px}#vid iframe,#vid>div{width:100%;height:100%;display:block;border:0}
+#now{display:grid;grid-template-columns:1fr 1fr}.pl{padding:10px 12px 12px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:6px}.pl.a{background:var(--t1);color:var(--p1)}.pl.b{background:var(--t2);color:var(--p2)}
+.pl small{grid-column:1/-1;font-weight:800;font-size:15px}.pl strong{font-weight:800;font-size:clamp(38px,11.5vw,84px);line-height:1.05}.pl svg{width:70px;height:86px}.pl .nx{grid-column:1/-1;font-weight:600;font-size:17px;color:var(--ink)}.pl .nx b{font-size:22px;font-weight:800}
+.v1 .b,.v2 .a{display:none}.v1 #now,.v2 #now{grid-template-columns:1fr}.v1 .pl,.v2 .pl{padding-inline:20px}.v1 .pl strong,.v2 .pl strong{font-size:clamp(84px,27vw,150px)}.v1 .pl svg,.v2 .pl svg{width:124px;height:152px}.v1 .nx,.v2 .nx{font-size:20px}.v1 .nx b,.v2 .nx b{font-size:32px}
+#lane{position:relative;height:74px;overflow:hidden;border-block:2px solid var(--line)}#track{position:absolute;inset:0 auto 0 0;will-change:transform}.c{position:absolute;top:0;bottom:0;border-left:2px solid var(--line);padding:6px 0 0 6px;font-weight:800;font-size:22px;line-height:1.35;white-space:nowrap;overflow:hidden}.c i{font-style:normal;display:block;color:var(--p1)}.c i+i{color:var(--p2)}.c.on{background:var(--now)}.v1 .c i+i,.v2 .c i:first-child{display:none}.v1 .c i,.v2 .c i+i{font-size:32px;line-height:1.7}
+#head{position:absolute;left:18%;top:0;bottom:0;width:4px;background:var(--ink)}#lane.short{height:74px}
+.ctl{padding-block:14px 30px;display:grid;gap:14px}.seg{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}.seg button{flex:1;border:0;border-radius:0;padding-inline:6px}
+.shapes{display:grid;gap:10px}.shapes div{display:flex;gap:10px;overflow-x:auto}.shapes figure{margin:0;text-align:center;font-weight:800;flex:none}.shapes svg{width:62px;height:76px;display:block}.shapes .a{color:var(--p1)}.shapes .b{color:var(--p2)}.v1 .shapes .b,.v2 .shapes .a{display:none}
+#msg{padding:10px 14px;background:var(--now);font-weight:600}
+@media(min-width:900px){#vid{max-height:50vh}}
+@media(orientation:landscape) and (max-height:500px){#stage{display:grid;grid-template-columns:1fr 1fr}#vid{height:100%;max-height:none}#lane{grid-column:1/-1}.bar{padding-block:4px}.pl{padding-block:6px}.pl strong{font-size:38px}.pl svg{width:58px;height:71px}.v1 .pl strong,.v2 .pl strong{font-size:84px}.v1 .pl svg,.v2 .pl svg{width:98px;height:120px}}
+</style></head><body>
+<main id="home"><header><div class="in"><div><h1>Two Guitars</h1><p>You sing, you play. The music and the words are already on.</p></div>
+<svg viewBox="20 0 265 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><g id="g">
+<rect x="-8" y="-172" width="16" height="130" fill="#3b2018"/><path d="M-12-212h24l-4 42H-8z" fill="#231815"/>
+<g fill="#fff"><circle cx="-15" cy="-203" r="4"/><circle cx="-14" cy="-191" r="4"/><circle cx="-13" cy="-179" r="4"/><circle cx="15" cy="-203" r="4"/><circle cx="14" cy="-191" r="4"/><circle cx="13" cy="-179" r="4"/></g>
+<path d="M0-62C34-68 52-46 45-18 41 0 46 8 56 24 76 62 46 98 0 98S-76 62-56 24C-46 8-41 0-45-18-52-46-34-68 0-62Z" fill="currentColor"/>
+<path d="M0-62C34-68 52-46 45-18 41 0 46 8 56 24 76 62 46 98 0 98 40 84 52 56 38 26 28 6 28-4 32-20 36-44 22-60 0-62Z" fill="#0003"/>
+<circle r="22" cy="-4" fill="#fff"/><circle r="17" cy="-4" fill="#231815"/><rect x="-8" y="-64" width="16" height="46" fill="#3b2018"/><rect x="-24" y="48" width="48" height="9" rx="3" fill="#231815"/>
+<path d="M-5-172V52M-3-172V52M-1-172V52M1-172V52M3-172V52M5-172V52" stroke="#fff" stroke-width=".7"/><path d="M-8-150H8M-8-130H8M-8-112H8M-8-95H8M-8-80H8" stroke="#fff9" stroke-width="1.5"/></g></defs>
+<g transform="translate(96 160) rotate(-20)" style="color:#c92f14"><use href="#g"/></g><g transform="translate(212 168) rotate(18)" style="color:#1450b8"><use href="#g"/></g></svg></div></header><div class="in"><div id="link"></div><div id="list"></div></div></main>
+<main id="song" hidden><div class="bar"><button id="back">Songs</button><b id="ttl"></b></div>
+<div id="stage"><div id="vid"></div><div><p id="msg" hidden></p><div id="now"></div></div><div id="lane"><div id="track"></div><div id="head"></div></div></div>
+<div class="in ctl"><div class="seg" role="group" aria-label="Whose chords to show"><button data-v="0">Both</button><button data-v="1">Player 1</button><button data-v="2">Player 2</button></div>
+<div><h3>Chords you need</h3><div class="shapes" id="shapes"></div></div>
+<div id="mine"><h3>Speed</h3><div class="row" id="rates"><button data-r="0.5">Half</button><button data-r="0.75">Slower</button><button data-r="1">Normal</button></div></div>
+<div><h3>Chords change too early or too late?</h3><div class="row"><button data-n="-0.1">Change sooner</button><button data-n="0.1">Change later</button><span class="soft" id="nud"></span></div></div>
+<p class="soft" id="note"></p></div></main>
+<script src="songs.js"></script>
+<script>
+const NAMES=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const F={C:'x32010',Cadd9:'x32030',Cmaj7:'x32000',C7:'x32310',Csus4:'x33011',D:'xx0232',D7:'xx0212',Dsus4:'xx0233','D6/9':'200200',Dm:'xx0231',Dm7:'xx0211',E:'022100',E7:'020100',Esus4:'022200',Em:'022000',Em7:'020000',F:'133211',Fmaj7:'xx3210',Fm:'133111',G:'320003',G7:'320001',Gsus4:'330013',G6:'320000',Gm:'355333',A:'x02220',A7:'x02020',Asus4:'x02230',Asus2:'x02200',Am:'x02210',Am7:'x02010',B:'x24442',B7:'x21202',Bm:'x24432',Bm7:'x20202',Bb:'x13331',Bbm:'x13321','C#':'x46664','C#m':'x46654','C#7':'x43404',Cm:'x35543',Eb:'xx1343',Ebm:'xx1342','F#':'244322','F#m':'244222','F#7':'242322',Ab:'466544','Abm':'466444'};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+/* chords are stored as the sounding note 0-11, plus m for minor; a capo at fret k makes the shape k notes lower */
+const nm=(c,k)=>{const m=c.endsWith('m'),r=parseInt(c,10);return NAMES[(r-k+24)%12]+(m?'m':'')};
+function dia(n){const f=[...F[n]].map(c=>c=='x'?-1:+c),mx=Math.max(...f),base=mx>4?Math.min(...f.filter(x=>x>0)):1,X=i=>12+i*9,Y=r=>14+r*13;let s='';
+ for(let i=0;i<6;i++)s+=`<path d="M${X(i)} 14V66" stroke="currentColor"/>`;for(let r=0;r<5;r++)s+=`<path d="M12 ${Y(r)}H57" stroke="currentColor" stroke-width="${r==0&&base==1?3.5:1}"/>`;
+ f.forEach((v,i)=>s+=v<0?`<path d="M${X(i)-2.5} 5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.3"/>`:v==0?`<circle cx="${X(i)}" cy="7.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/>`:`<circle cx="${X(i)}" cy="${Y(v-base)+6.5}" r="4.4" fill="currentColor"/>`);
+ if(base>1)s+=`<text x="0" y="25" font-size="10" fill="currentColor">${base}</text>`;return`<svg viewBox="0 0 64 78" role="img" aria-label="${n} chord shape">${s}</svg>`}
+const capo=k=>k?'capo '+k:'no capo',lift=(s,t)=>s.up&&t>=s.up?1:0;
+let cur=null,yt=null,ready=null,view=get('v',0),nudge=0,idx=-2,raf=0,base={t:0,at:0,rate:1,play:false},last=-1;
+/* ---------- the list ---------- */
+function home(){const g=[['70s','70s'],['80s','80s'],['mov','From the movies']];$('list').innerHTML=g.map(([k,n])=>`<h2>${n}</h2><ul>${SONGS.filter(s=>s.g==k).map(s=>`<li><a href="#${s.id}"><b>${esc(s.t)}</b><span class="soft">${esc(s.a)}${s.f?', '+esc(s.f):''}${s.sing?'. The singer is on this one':''}</span></a></li>`).join('')}</ul>`).join('')}
+/* ---------- the video ---------- */
+function api(){return ready=ready||new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ready=null;no()};document.head.append(s)})}
+const say=t=>{$('msg').hidden=!t;$('msg').textContent=t||''};
+async function load(s){try{await api()}catch{return say('YouTube did not load. Check the internet connection, then open the song again.')}if(cur!=s)return;
+ if(yt){try{yt.destroy()}catch{}yt=null}$('vid').innerHTML='<div id="yt"></div>';const me=net.follow;
+ const p=new YT.Player('yt',{videoId:s.v,playerVars:{playsinline:1,rel:0,controls:me?0:1,mute:me?1:0,disablekb:me?1:0},events:{onReady:()=>{if(cur!=s)return;yt=p;if(net.follow){p.mute();chase()}},
+  onStateChange:e=>{if(cur!=s||net.follow)return;tick();net.send();if(e.data==1)say('');keep(e.data==1)},
+  onError:e=>say(e.data==101||e.data==150?'The owner of this video has stopped it from playing here. Tell Claude which song and it can be swapped.':'This video did not play (error '+e.data+'). Try opening the song again.')}})}
+let lock=null;function keep(on){try{if(on&&!lock)navigator.wakeLock?.request('screen').then(l=>{lock=l;l.onrelease=()=>lock=null},()=>{});if(!on)lock?.release()}catch{}}
+/* the player reports its time only a few times a second, so run our own clock between reports */
+function tick(){if(net.follow||!yt?.getCurrentTime)return;const t=yt.getCurrentTime(),n=performance.now(),play=yt.getPlayerState()==1,rate=yt.getPlaybackRate();
+ const est=base.t+(base.play?(n-base.at)/1000*base.rate:0);if(play!=base.play||rate!=base.rate||t!=last&&Math.abs(t-est)>.12)base={t,at:n,rate,play};else if(t!=last&&play)base={t:est+(t-est)*.15,at:n,rate,play};last=t}
+const time=()=>base.t+(base.play?(performance.now()-base.at)/1000*base.rate:0);
+/* ---------- the chords ---------- */
+const PX=()=>Math.max(34,Math.min(70,innerWidth/10));
+function open(s){cur=s;idx=-2;base={t:0,at:0,rate:1,play:false};last=-1;nudge=get('n-'+s.id,0);say('');$('home').hidden=true;$('song').hidden=false;look.w='';scrollTo(0,0);$('ttl').textContent=s.t;document.title=s.t+' | Two Guitars';
+ const px=PX();s.px=px;$('track').innerHTML=s.c.map(([t,c],i)=>{const e=s.c[i+1]?.[0]??s.end;return c?`<div class="c" style="left:${t*px}px;width:${(e-t)*px}px"><i>${nm(c,s.k[0])}</i><i>${nm(c,s.k[1])}</i></div>`:`<div class="c" style="left:${t*px}px;width:${(e-t)*px}px"></div>`}).join('');
+ const u=[...new Set(s.c.map(x=>x[1]).filter(Boolean))];$('shapes').innerHTML=['a','b'].map((q,p)=>`<div class="${q}">${u.map(c=>nm(c,s.k[p])).map(n=>`<figure>${dia(n)}${n}</figure>`).join('')}</div>`).join('');
+ $('note').textContent=(s.up?'Near the end this song goes up, and the app tells you when to move both capos up one fret. ':'')+(s.sing?'The singer is on this recording, because we found no karaoke version. ':'')+'The chords were worked out from this video by computer and simplified, so trust your ears if one sounds wrong. Video by '+s.by+' on YouTube.';
+ $('mine').hidden=!!net.follow;look();show();load(s);cancelAnimationFrame(raf);loop()}
+function show(){document.body.className='v'+view;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==view));$('nud').textContent=nudge?`${Math.abs(nudge).toFixed(1)} seconds ${nudge<0?'sooner':'later'}`:'';document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r==base.rate))}
+function at(t){const c=cur.c;let i=-1;while(i+1<c.length&&c[i+1][0]<=t+.02)i++;return i}
+function look(){const t=time()-nudge,i=at(t),s=cur;$('track').style.transform=`translateX(${innerWidth*.18-t*s.px}px)`;
+ if(s.up){const w=t>s.up-6&&t<s.up+6?'The song goes up here. Move both capos up one fret.':'';if(w!=look.w){look.w=w;say(w)}}
+ if(i!==idx){$('track').children[idx]?.classList.remove('on');$('track').children[i]?.classList.add('on');idx=i;let j=i;while(j<s.c.length&&!(j>=0&&s.c[j][1]))j++;const c=s.c[j]?.[1],early=j!=i;let n=j+1;while(n<s.c.length&&!s.c[n][1])n++;const x=early?c:s.c[n]?.[1];
+  $('now').innerHTML=[0,1].map(p=>{const a=c&&nm(c,s.k[p]);return`<div class="pl ${'ab'[p]}"><small>Player ${p+1}, ${capo(s.k[p]+lift(s,t))}</small>${a?`<strong>${a}</strong>${dia(a)}`:'<strong>End</strong>'}<span class="nx">${early?'Starts in <b class="cd"></b>':x?`Next <b>${nm(x,s.k[p])}</b> <span class="cd"></span>`:'&nbsp;'}</span></div>`}).join('');look.to=early?s.c[j]?.[0]:s.c[n]?.[0]}
+ if(look.to!=null){const left=Math.max(0,look.to-t),b=Math.ceil(left/s.b-.05),w=b>0&&b<99?(look.to-t>0?`in ${b} beat${b==1?'':'s'}`:''):'';document.querySelectorAll('.cd').forEach(e=>{const v=e.tagName=='B'?w.replace('in ',''):w;if(e.textContent!=v)e.textContent=v})}}
+let nTick=0;function loop(){if(!cur)return;if(++nTick%6==0){const r=base.rate;tick();if(r!=base.rate)show()}look();raf=requestAnimationFrame(loop)}
+/* ---------- two phones: one plays the sound, the other follows with its own picture, muted ---------- */
+const CH='BCDFGHJKLMNPQRSTVWXZ23456789',PRE='two-guitars-pw-';
+const net={peer:null,cons:[],code:'',follow:false,state:'',err:'',
+ send(){const m={id:cur?.id||'',t:time(),play:base.play,rate:base.rate};this.cons.forEach(c=>{if(c.open)c.send(m)})},
+ stop(){this.peer?.destroy();this.peer=null;this.cons=[];this.state='';this.follow=false;this.code='';draw()},
+ lib(){return window.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=no;document.head.append(s)})},
+ async host(){this.err='';this.state='wait';draw();try{await this.lib()}catch{return this.fail()}const code=Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>CH[x%CH.length]).join('');const p=this.peer=new Peer(PRE+code,window.PEER||{});
+  p.on('open',()=>{this.code=code;this.state='host';draw()});p.on('connection',c=>{c.on('open',()=>{this.cons.push(c);draw();this.send()});c.on('close',()=>{this.cons=this.cons.filter(x=>x!=c);draw()})});p.on('disconnected',()=>{if(this.peer==p&&!p.destroyed)setTimeout(()=>p.reconnect(),1500)});p.on('error',e=>{if(this.state=='wait')this.fail()})},
+ async join(code){code=code.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!code)return;this.err='';this.state='joining';draw();try{await this.lib()}catch{return this.fail()}const p=this.peer=new Peer(window.PEER||{}),late=setTimeout(()=>{if(this.state=='joining')this.fail('No phone answered to that code. Check that the other phone still shows it.')},15000);
+  const dial=()=>{const c=p.connect(PRE+code,{reliable:true});c.on('open',()=>{clearTimeout(late);this.follow=true;this.last=performance.now();this.state='follow';this.code=code;draw()});c.on('data',m=>this.hear(m));c.on('close',()=>{if(this.peer==p&&!p.destroyed){this.state='lost';draw();base.play=false;setTimeout(dial,2000)}})};p.on('open',dial);
+  p.on('error',e=>{if(e.type=='peer-unavailable'&&this.state=='lost')return setTimeout(dial,4000);if(this.state=='joining'){clearTimeout(late);this.fail(e.type=='peer-unavailable'?'No phone answered to that code. Check that the other phone still shows it.':'')}})},
+ fail(m){this.peer?.destroy();this.peer=null;this.state='';this.err=m||'The phones could not connect. Check the internet on both, then try again.';draw()},
+ hear(m){if(!m||typeof m!='object')return;this.last=performance.now();if(this.state=='lost'){this.state='follow';draw()}const id=typeof m.id=='string'?m.id:'';if(id!=(cur?.id||''))location.hash=SONGS.some(s=>s.id==id)?id:'';
+  const n=performance.now(),t=+m.t||0,est=time();if(m.play!==base.play||m.rate!==base.rate||Math.abs(t-est)>.25)base={t,at:n,rate:+m.rate||1,play:!!m.play};else base={t:est+(t-est)*.2,at:n,rate:base.rate,play:base.play};chase()}};
+setInterval(()=>{if(net.cons.length)net.send();if(net.follow&&net.state=='follow'&&performance.now()-net.last>5000){net.state='lost';base.play=false;chase();draw()}},400);
+/* keep the muted picture on this phone level with the other phone */
+let jump=0;function chase(){if(!net.follow||!yt?.getPlayerState)return;const st=yt.getPlayerState(),t=time();if(yt.getPlaybackRate()!=base.rate)yt.setPlaybackRate(base.rate);
+ if(base.play){if(st!=1&&st!=3)yt.playVideo();const d=yt.getCurrentTime()-t;if(Math.abs(d)>.5&&performance.now()-jump>3000){jump=performance.now();yt.seekTo(t+.25,true)}}else if(st==1||st==3)yt.pauseVideo()}
+function draw(){const s=net.state,url=location.origin+location.pathname+'?join='+net.code,n=net.cons.length;
+ $('link').innerHTML=s=='host'?`<h3>${n?'Linked with '+(n==1?'the other phone':n+' phones'):'Waiting for the other phone'}</h3>${n?'<p>Pick a song here. The sound comes from this phone, and the other phone follows.</p>':`<p>Send the other phone this link, or type the code there.</p><p class="code">${net.code}</p>`}<div class="row">${n?'':'<button class="main" data-l="share">Send the link</button>'}<button data-l="stop">Stop linking</button></div>`
+ :s=='follow'||s=='lost'?`<h3>${s=='lost'?'Looking for the other phone':'Linked with the other phone'}</h3><p>${s=='lost'?'This usually comes back by itself.':'Songs open here when they are picked there. The sound comes from the other phone.'}</p><button data-l="stop">Stop linking</button>`
+ :s?`<h3>Connecting…</h3>`:`<h3>Playing on two phones?</h3>${net.err?`<p role="alert"><b>${net.err}</b></p>`:'<p>Link them, and both phones show the words and each player’s own chords.</p>'}<div class="row"><button class="main" data-l="host">Start a link</button><button data-l="code">I have a code</button></div><form id="jf" hidden class="row" style="margin-top:10px"><input id="jc" maxlength="8" aria-label="Code from the other phone" autocomplete="off" autocapitalize="characters"><button class="main">Join</button></form>`;
+ if(cur&&(s=='follow'||s=='lost'))say(s=='lost'?'Lost the other phone. Trying again…':'')}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.l=='host')net.host();if(d.l=='stop')net.stop();if(d.l=='code'){$('jf').hidden=false;$('jc').focus()}
+ if(d.l=='share'){const url=location.origin+location.pathname+'?join='+net.code;try{if(navigator.share)await navigator.share({title:'Two Guitars',url});else{await navigator.clipboard.writeText(url);b.textContent='Link copied'}}catch{}}
+ if(d.v){view=+d.v;put('v',view);show()}
+ if(d.r&&yt?.setPlaybackRate){yt.setPlaybackRate(+d.r);setTimeout(()=>{tick();show()},300)}
+ if(d.n){nudge=Math.round((nudge+ +d.n)*10)/10;put('n-'+cur.id,nudge);show()}
+ if(b.id=='back'){if(net.follow){net.stop()}location.hash=''}});
+document.addEventListener('submit',e=>{e.preventDefault();net.join($('jc').value)});
+function route(){const s=SONGS.find(x=>x.id==location.hash.slice(1));if(s){if(cur!=s)open(s)}else{cur=null;keep(false);if(yt){try{yt.destroy()}catch{}yt=null}$('vid').innerHTML='';$('song').hidden=true;$('home').hidden=false;document.title='Two Guitars'}if(net.cons.length)net.send()}
+addEventListener('hashchange',route);home();draw();route();
+const j=new URLSearchParams(location.search).get('join');if(j){history.replaceState(null,'',location.pathname);net.join(j)}
+</script></body></html>
