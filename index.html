@@ -24,7 +24,7 @@ h2{font-size:26px;padding-top:12px}ul{list-style:none;padding:0;margin:6px 0 18p
 .pl small{grid-column:1/-1;font-weight:800;font-size:15px}.pl strong{font-weight:800;font-size:clamp(38px,11.5vw,84px);line-height:1.05}.pl svg{width:70px;height:86px}.pl .nx{grid-column:1/-1;font-weight:600;font-size:17px;color:var(--ink)}.pl .nx b{font-size:22px;font-weight:800}
 .v1 .b,.v2 .a{display:none}.v1 #now,.v2 #now{grid-template-columns:1fr}.v1 .pl,.v2 .pl{padding-inline:20px}.v1 .pl strong,.v2 .pl strong{font-size:clamp(84px,27vw,150px)}.v1 .pl svg,.v2 .pl svg{width:124px;height:152px}.v1 .nx,.v2 .nx{font-size:20px}.v1 .nx b,.v2 .nx b{font-size:32px}
 #lane{position:relative;height:74px;overflow:hidden;border-block:2px solid var(--line)}#track{position:absolute;inset:0 auto 0 0;will-change:transform}.c{position:absolute;top:0;bottom:0;border-left:2px solid var(--line);padding:6px 0 0 6px;font-weight:800;font-size:22px;line-height:1.35;white-space:nowrap;overflow:hidden}.c i{font-style:normal;display:block;color:var(--p1)}.c i+i{color:var(--p2)}.c.on{background:var(--now)}.v1 .c i+i,.v2 .c i:first-child{display:none}.v1 .c i,.v2 .c i+i{font-size:32px;line-height:1.7}
-#head{position:absolute;left:18%;top:0;bottom:0;width:4px;background:var(--ink)}#tab{display:none;width:100%}.tab #lane{height:auto}.tab #track,.tab #head{display:none}.tab #tab{display:block}details p{margin-top:6px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+#head{position:absolute;left:18%;top:0;bottom:0;width:4px;background:var(--ink)}.real #now,.real #lane{display:none}.real #vid{height:auto;max-height:72vh;aspect-ratio:16/9}.real #stage{display:block;position:relative}.real .sing{display:none}#real p{margin:4px 0 10px}.back{padding:8px 12px}
 .ctl{padding-block:14px 30px;display:grid;gap:14px}.seg{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}.seg button{flex:1;border:0;border-radius:0;padding-inline:6px}
 .shapes{display:grid;gap:10px}.shapes div{display:flex;gap:10px;overflow-x:auto}.shapes figure{margin:0;text-align:center;font-weight:800;flex:none}.shapes svg{width:62px;height:76px;display:block}.shapes .a{color:var(--p1)}.shapes .b{color:var(--p2)}.v1 .shapes .b,.v2 .shapes .a{display:none}
 .bar #pp{margin-left:auto;background:var(--on);color:var(--sun);min-width:96px}#go{padding:8px 12px}#go button{gap:10px;width:100%;min-height:56px;font-size:22px;font-weight:800;background:var(--sun);color:var(--on);border-color:var(--sun)}
@@ -42,15 +42,14 @@ h2{font-size:26px;padding-top:12px}ul{list-style:none;padding:0;margin:6px 0 18p
 <path d="M-5-172V52M-3-172V52M-1-172V52M1-172V52M3-172V52M5-172V52" stroke="#fff" stroke-width=".7"/><path d="M-8-150H8M-8-130H8M-8-112H8M-8-95H8M-8-80H8" stroke="#fff9" stroke-width="1.5"/></g></defs>
 <g transform="translate(96 160) rotate(-20)" style="color:#c92f14"><use href="#g"/></g><g transform="translate(212 168) rotate(18)" style="color:#1450b8"><use href="#g"/></g></svg></div></header><div class="in"><div id="link"></div><div id="list"></div></div></main>
 <main id="song" hidden><div class="bar"><button id="back">Songs</button><b id="ttl"></b><button id="pp" data-p="1" hidden>Pause</button></div>
-<div id="stage"><div id="vid"></div><div><div id="go"><button data-p="1"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg>Play</button></div><p id="msg" hidden></p><div id="now"></div></div><div id="lane"><div id="track"></div><div id="head"></div><canvas id="tab" role="img" aria-label="Moving tab: which string to pick, at which fret, and when"></canvas></div></div>
-<div class="in ctl"><div class="seg" role="group" aria-label="Whose chords to show"><button data-v="0">Both</button><button data-v="1">Player 1</button><button data-v="2">Player 2</button></div>
-<div><div class="seg" role="group" aria-label="What moves under the video"><button data-m="0">Chords</button><button data-m="1">Easy tab</button><button data-m="2">Full tab</button></div>
-<details id="how"><summary>How to read the tab</summary><p>Each line is a string. The top line is the thinnest one, closest to the floor. A number is the fret to press, counted from the capo, and 0 is an open string. Pick each number when it reaches the thick line. Hold the chord shape the whole time: your thumb picks the lower three lines and your fingers pick the upper three.</p></details></div>
-<div><h3>Chords you need</h3><div class="shapes" id="shapes"></div></div>
+<div id="stage"><div id="vid"></div><div><div id="go"><button data-p="1"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg>Play</button></div><p id="msg" hidden></p><div id="now"></div></div><div id="lane"><div id="track"></div><div id="head"></div></div></div>
+<div class="in ctl"><div class="seg sing" role="group" aria-label="Whose chords to show"><button data-v="0">Both</button><button data-v="1">Player 1</button><button data-v="2">Player 2</button></div>
+<div id="real"></div>
+<div class="sing"><h3>Chords you need</h3><div class="shapes" id="shapes"></div></div>
 <div id="mine"><div class="row" style="margin-bottom:14px"><button data-s="0">Start over</button><button data-s="-10">Back 10 seconds</button><button data-s="10">Forward 10 seconds</button></div><h3>Speed</h3><div class="row" id="rates"><button data-r="0.5">Half</button><button data-r="0.75">Slower</button><button data-r="1">Normal</button></div></div>
-<div><h3>Chords change too early or too late?</h3><div class="row"><button data-n="-0.1">Change sooner</button><button data-n="0.1">Change later</button><span class="soft" id="nud"></span></div></div>
-<p class="soft" id="note"></p></div></main>
-<script src="songs.js"></script>
+<div class="sing"><h3>Chords change too early or too late?</h3><div class="row"><button data-n="-0.1">Change sooner</button><button data-n="0.1">Change later</button><span class="soft" id="nud"></span></div></div>
+<p class="soft sing" id="note"></p></div></main>
+<script src="songs.js"></script><script src="real.js"></script>
 <script>
 const NAMES=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
 const F={C:'x32010',Cadd9:'x32030',Cmaj7:'x32000',C7:'x32310',Csus4:'x33011',D:'xx0232',D7:'xx0212',Dsus4:'xx0233','D6/9':'200200',Dm:'xx0231',Dm7:'xx0211',E:'022100',E7:'020100',Esus4:'022200',Em:'022000',Em7:'020000',F:'133211',Fmaj7:'xx3210',Fm:'133111',G:'320003',G7:'320001',Gsus4:'330013',G6:'320000',Gm:'355333',A:'x02220',A7:'x02020',Asus4:'x02230',Asus2:'x02200',Am:'x02210',Am7:'x02010',B:'x24442',B7:'x21202',Bm:'x24432',Bm7:'x20202',Bb:'x13331',Bbm:'x13321','C#':'x46664','C#m':'x46654','C#7':'x43404',Cm:'x35543',Eb:'xx1343',Ebm:'xx1342','F#':'244322','F#m':'244222','F#7':'242322',Ab:'466544','Abm':'466444'};
@@ -71,53 +70,39 @@ function api(){return ready=ready||new Promise((ok,no)=>{window.onYouTubeIframeA
 const say=t=>{$('msg').hidden=!t;$('msg').textContent=t||''};
 async function load(s){try{await api()}catch{return say('YouTube did not load. Check the internet connection, then open the song again.')}if(cur!=s)return;
  if(yt){try{yt.destroy()}catch{}yt=null}$('vid').innerHTML='<div id="yt"></div>';const me=net.follow;
- const p=new YT.Player('yt',{videoId:s.v,playerVars:{playsinline:1,rel:0,controls:0,fs:0,iv_load_policy:3,mute:me?1:0,disablekb:me?1:0},events:{onReady:()=>{if(cur!=s)return;yt=p;if(net.follow){p.mute();chase()}},
-  onStateChange:e=>{if(cur!=s)return;if(e.data==1)try{p.unloadModule('captions')}catch{}if(net.follow)return;tick();btn(e.data);net.send();if(e.data==1)say('');keep(e.data==1)},
+ const p=new YT.Player('yt',{videoId:alt?alt[0]:s.v,playerVars:{playsinline:1,rel:0,controls:alt?1:0,fs:alt?1:0,iv_load_policy:3,mute:me&&!alt?1:0,disablekb:me&&!alt?1:0},events:{onReady:()=>{if(cur!=s)return;yt=p;if(net.follow&&!alt){p.mute();chase()}},
+  onStateChange:e=>{if(cur!=s)return;if(e.data==1)try{p.unloadModule('captions')}catch{}if(net.follow&&!alt)return;tick();btn(e.data);net.send();if(e.data==1)say('');keep(e.data==1)},
   onError:e=>say(e.data==101||e.data==150?'The owner of this video has stopped it from playing here. Tell Claude which song and it can be swapped.':'This video did not play (error '+e.data+'). Try opening the song again.')}})}
 /* our own Play button; some phones only let the first play start from a tap on the video itself */
-let begun=false,tapT=0;function btn(st){const on=st==1||st==3;if(st==1){begun=true;clearTimeout(tapT)}$('go').hidden=begun||net.follow;$('pp').hidden=!begun||net.follow;$('pp').textContent=on?'Pause':'Play'}
+let begun=false,tapT=0;function btn(st){const on=st==1||st==3;if(st==1){begun=true;clearTimeout(tapT)}const f=net.follow&&!alt;$('go').hidden=begun||f;$('pp').hidden=!begun||f;$('pp').textContent=on?'Pause':'Play'}
 function press(){if(!yt?.playVideo)return say('The video is still loading. Try again in a moment.');const st=yt.getPlayerState();if(st==1||st==3)return yt.pauseVideo();yt.unMute?.();yt.playVideo();clearTimeout(tapT);const s=cur;tapT=setTimeout(()=>{if(cur==s&&yt&&![1,3].includes(yt.getPlayerState()))say('If nothing is playing, tap the video once. After that, the buttons here work.')},2500)}
 let lock=null;function keep(on){try{if(on&&!lock)navigator.wakeLock?.request('screen').then(l=>{lock=l;l.onrelease=()=>lock=null},()=>{});if(!on)lock?.release()}catch{}}
 /* the player reports its time only a few times a second, so run our own clock between reports */
-function tick(){if(net.follow||!yt?.getCurrentTime)return;const t=yt.getCurrentTime(),n=performance.now(),play=yt.getPlayerState()==1,rate=yt.getPlaybackRate();
+function tick(){if(net.follow&&!alt||!yt?.getCurrentTime)return;const t=yt.getCurrentTime(),n=performance.now(),play=yt.getPlayerState()==1,rate=yt.getPlaybackRate();
  const est=base.t+(base.play?(n-base.at)/1000*base.rate:0);if(play!=base.play||rate!=base.rate||t!=last&&Math.abs(t-est)>.12)base={t,at:n,rate,play};else if(t!=last&&play)base={t:est+(t-est)*.15,at:n,rate,play};last=t}
 const time=()=>base.t+(base.play?(performance.now()-base.at)/1000*base.rate:0);
 /* ---------- the chords ---------- */
 const PX=()=>Math.max(34,Math.min(70,innerWidth/10));
-function open(s){cur=s;idx=-2;base={t:0,at:0,rate:1,play:false};last=-1;nudge=get('n-'+s.id,0);say('');$('home').hidden=true;$('song').hidden=false;look.w='';scrollTo(0,0);$('ttl').textContent=s.t;document.title=s.t+' | Two Guitars';
+function open(s,a=null){cur=s;alt=a;base.play=false;net.send();idx=-2;base={t:0,at:0,rate:1,play:false};last=-1;nudge=get('n-'+s.id,0);say('');$('home').hidden=true;$('song').hidden=false;look.w='';scrollTo(0,0);$('ttl').textContent=s.t;document.title=s.t+' | Two Guitars';
  const px=PX();s.px=px;$('track').innerHTML=s.c.map(([t,c],i)=>{const e=s.c[i+1]?.[0]??s.end;return c?`<div class="c" style="left:${t*px}px;width:${(e-t)*px}px"><i>${nm(c,s.k[0])}</i><i>${nm(c,s.k[1])}</i></div>`:`<div class="c" style="left:${t*px}px;width:${(e-t)*px}px"></div>`}).join('');
  const u=[...new Set(s.c.map(x=>x[1]).filter(Boolean))];$('shapes').innerHTML=['a','b'].map((q,p)=>`<div class="${q}">${u.map(c=>nm(c,s.k[p])).map(n=>`<figure>${dia(n)}${n}</figure>`).join('')}</div>`).join('');
  $('note').textContent=(s.up?'Near the end this song goes up, and the app tells you when to move both capos up one fret. ':'')+(s.sing?'The singer is on this recording, because we found no karaoke version. ':'')+'The chords were worked out from this video by computer and simplified, so trust your ears if one sounds wrong. Video by '+s.by+' on YouTube.';
- $('mine').hidden=!!net.follow;begun=false;clearTimeout(tapT);btn(-1);notes();look();show();load(s);cancelAnimationFrame(raf);loop()}
-function show(){document.body.className='v'+view+(mode?' tab':'');$('how').hidden=!mode;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==mode));if(cur)size();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==view));$('nud').textContent=nudge?`${Math.abs(nudge).toFixed(1)} seconds ${nudge<0?'sooner':'later'}`:'';document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r==base.rate))}
+ $('mine').hidden=!!net.follow&&!alt;begun=false;clearTimeout(tapT);btn(-1);look();show();load(s);cancelAnimationFrame(raf);loop()}
+/* ---------- the real part: other people's lesson and tab videos, plus the full tab on Songsterr ---------- */
+let alt=null;function realBox(){const x=REAL[cur.id];$('real').innerHTML=alt?`<div class="row"><button class="main" data-w="x">Back to the sing-along</button></div><p class="soft">${esc(alt[1])}. Video by ${esc(alt[2])} on YouTube.</p>`
+ :`<h3>Learn the real guitar part</h3><p class="soft">${esc(x.n||'These show how the song is really played. Use Slower or Half speed while you learn.')}</p><div class="row">${x.v.map((v,i)=>`<button data-w="${i}">${esc(v[1])}</button>`).join('')}<a class="btn" target="_blank" rel="noopener" href="https://www.songsterr.com/a/wsa/song-tab-s${x.s}">Full tab on Songsterr</a></div>`}
+function show(){document.body.className='v'+view+(alt?' real':'');realBox();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==view));$('nud').textContent=nudge?`${Math.abs(nudge).toFixed(1)} seconds ${nudge<0?'sooner':'later'}`:'';document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r==base.rate))}
 function at(t){const c=cur.c;let i=-1;while(i+1<c.length&&c[i+1][0]<=t+.02)i++;return i}
-function look(){const t=time()-nudge,i=at(t),s=cur;$('track').style.transform=`translateX(${innerWidth*.18-t*s.px}px)`;
+function look(){if(alt)return;const t=time()-nudge,i=at(t),s=cur;$('track').style.transform=`translateX(${innerWidth*.18-t*s.px}px)`;
  if(s.up){const w=t>s.up-6&&t<s.up+6?'The song goes up here. Move both capos up one fret.':'';if(w!=look.w){look.w=w;say(w)}}
  if(i!==idx){$('track').children[idx]?.classList.remove('on');$('track').children[i]?.classList.add('on');idx=i;let j=i;while(j<s.c.length&&!(j>=0&&s.c[j][1]))j++;const c=s.c[j]?.[1],early=j!=i;let n=j+1;while(n<s.c.length&&!s.c[n][1])n++;const x=early?c:s.c[n]?.[1];
   $('now').innerHTML=[0,1].map(p=>{const a=c&&nm(c,s.k[p]);return`<div class="pl ${'ab'[p]}"><small>Player ${p+1}, ${capo(s.k[p]+lift(s,t))}</small>${a?`<strong>${a}</strong>${dia(a)}`:'<strong>End</strong>'}<span class="nx">${early?'Starts in <b class="cd"></b>':x?`Next <b>${nm(x,s.k[p])}</b> <span class="cd"></span>`:'&nbsp;'}</span></div>`}).join('');look.to=early?s.c[j]?.[0]:s.c[n]?.[0]}
- if(look.to!=null){const left=Math.max(0,look.to-t),b=Math.ceil(left/s.b-.05),w=b>0&&b<99?(look.to-t>0?`in ${b} beat${b==1?'':'s'}`:''):'';document.querySelectorAll('.cd').forEach(e=>{const v=e.tagName=='B'?w.replace('in ',''):w;if(e.textContent!=v)e.textContent=v})}
- if(mode)paint(t)}
-/* ---------- the tab: our own picking patterns, laid over each chord shape ----------
-R = lowest string of the shape, F = the bass string next to it, 3 2 1 = third, second and first string; one entry per step, eight steps to a bar */
-const PAT=[[ ['R','','3','','2','','1',''], ['R','','','','321','','',''] ],[ ['R','3','2','1','F','3','2','3'], ['R1','','2','3','F1','','2','3'] ]];
-let mode=get('m',1),tabs=[[],[]],bars=[];
-function notes(){const s=cur;tabs=[[],[]];bars=[];if(!mode)return;const st=s.b<.47?s.b:s.b/2;
- s.c.forEach(([t,c],i)=>{const e=s.c[i+1]?.[0]??s.end;if(!c)return;const n=Math.max(1,Math.round((e-t)/st)),d=(e-t)/n;
-  for(let j=0;j<n;j+=8)bars.push([t+j*d,j?'':c]);
-  [0,1].forEach(p=>{const f=[...F[nm(c,s.k[p])]],R=f.findIndex(x=>x!='x'),pat=PAT[mode-1][p];for(let j=0;j<n;j++)for(const q of pat[j%8]){const g=q=='R'?R:q=='F'?(R<2?R+1:R==2?3:R):6-q;tabs[p].push([t+j*d,g,f[g],d])}})})}
-let cv=null;function size(){if(!mode)return cv=null;const el=$('tab'),w=$('lane').clientWidth,one=view>0,low=innerHeight<500,g=one?(low?14:18):low?9:12,top=one?34:26,ht=top+5*g+(one?18:12),H=one?ht:2*ht,z=Math.min(3,devicePixelRatio||1);el.style.height=H+'px';el.width=w*z;el.height=H*z;
- const col=q=>getComputedStyle(q).color,line=getComputedStyle($('lane')).borderTopColor,pl=[...document.querySelectorAll('#now .pl')];cv={x:el.getContext('2d'),w,H,g,top,ht,one,z,line,ink:col(document.body),bg:getComputedStyle(document.body).backgroundColor,p:pl.map(col),px:Math.max(70,(one?30:26)/((cur.b<.47?cur.b:cur.b/2)*(mode==1?2:1)))};paint(time()-nudge)}
-function paint(t){if(!cv)return;const{x,w,H,g,top,ht,z,px}=cv,X=v=>w*.18+(v-t)*px,lo=t-w*.2/px,hi=t+w/px,fs=Math.min(19,g+4);x.setTransform(z,0,0,z,0,0);x.clearRect(0,0,w,H);x.textAlign='center';x.textBaseline='middle';
- (cv.one?[view-1]:[0,1]).forEach((p,r)=>{const y0=r*ht+top;x.strokeStyle=cv.line;x.lineWidth=1.5;x.beginPath();for(let i=0;i<6;i++){x.moveTo(0,y0+i*g);x.lineTo(w,y0+i*g)}for(const[a]of bars)if(a>=lo&&a<=hi){const q=X(a)-fs*.8;x.moveTo(q,y0);x.lineTo(q,y0+5*g)}x.stroke();
-  x.fillStyle=cv.p[p];x.textAlign='left';x.font=`800 ${cv.one?24:18}px Figtree,system-ui,sans-serif`;for(const[a,c]of bars)if(c&&a>=lo-2&&a<=hi)x.fillText(nm(c,cur.k[p]),X(a)-fs*.4,y0-top/2-3);x.textAlign='center';
-  x.fillStyle=cv.ink;x.fillRect(w*.18-1.5,y0-6,3,5*g+12);x.font=`800 ${fs}px Figtree,system-ui,sans-serif`;
-  for(const[a,s,f,d]of tabs[p]){if(a<lo)continue;if(a>hi)break;const q=X(a),y=y0+(5-s)*g,on=t>=a-.03&&t<a+Math.max(d,.22),old=!on&&t>a;x.globalAlpha=old?.35:1;x.fillStyle=on?cv.p[p]:cv.bg;x.beginPath();x.arc(q,y,on?fs*.72:fs*.52,0,7);x.fill();x.fillStyle=on?cv.bg:cv.p[p];x.fillText(f,q,y+1);x.globalAlpha=1}})}
-addEventListener('resize',()=>{if(cur)size()});document.fonts?.ready.then(()=>{if(cur)size()});matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>{if(cur)size()});
+ if(look.to!=null){const left=Math.max(0,look.to-t),b=Math.ceil(left/s.b-.05),w=b>0&&b<99?(look.to-t>0?`in ${b} beat${b==1?'':'s'}`:''):'';document.querySelectorAll('.cd').forEach(e=>{const v=e.tagName=='B'?w.replace('in ',''):w;if(e.textContent!=v)e.textContent=v})}}
 let nTick=0;function loop(){if(!cur)return;if(++nTick%6==0){const r=base.rate;tick();if(r!=base.rate)show()}look();raf=requestAnimationFrame(loop)}
 /* ---------- two phones: one plays the sound, the other follows with its own picture, muted ---------- */
 const CH='BCDFGHJKLMNPQRSTVWXZ23456789',PRE='two-guitars-pw-';
 const net={peer:null,cons:[],code:'',follow:false,state:'',err:'',
- send(){const m={id:cur?.id||'',t:time(),play:base.play,rate:base.rate};this.cons.forEach(c=>{if(c.open)c.send(m)})},
+ send(){const m={id:cur?.id||'',t:alt?0:time(),play:!alt&&base.play,rate:base.rate};this.cons.forEach(c=>{if(c.open)c.send(m)})},
  stop(){this.peer?.destroy();this.peer=null;this.cons=[];this.state='';this.follow=false;this.code='';draw()},
  lib(){return window.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=no;document.head.append(s)})},
  async host(){this.err='';this.state='wait';draw();try{await this.lib()}catch{return this.fail()}const code=Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>CH[x%CH.length]).join('');const p=this.peer=new Peer(PRE+code,window.PEER||{});
@@ -126,11 +111,11 @@ const net={peer:null,cons:[],code:'',follow:false,state:'',err:'',
   const dial=()=>{const c=p.connect(PRE+code,{reliable:true});c.on('open',()=>{clearTimeout(late);this.follow=true;this.last=performance.now();this.state='follow';this.code=code;draw()});c.on('data',m=>this.hear(m));c.on('close',()=>{if(this.peer==p&&!p.destroyed){this.state='lost';draw();base.play=false;setTimeout(dial,2000)}})};p.on('open',dial);
   p.on('error',e=>{if(e.type=='peer-unavailable'&&this.state=='lost')return setTimeout(dial,4000);if(this.state=='joining'){clearTimeout(late);this.fail(e.type=='peer-unavailable'?'No phone answered to that code. Check that the other phone still shows it.':'')}})},
  fail(m){this.peer?.destroy();this.peer=null;this.state='';this.err=m||'The phones could not connect. Check the internet on both, then try again.';draw()},
- hear(m){if(!m||typeof m!='object')return;this.last=performance.now();if(this.state=='lost'){this.state='follow';draw()}const id=typeof m.id=='string'?m.id:'';if(id!=(cur?.id||''))location.hash=SONGS.some(s=>s.id==id)?id:'';
+ hear(m){if(!m||typeof m!='object')return;this.last=performance.now();if(this.state=='lost'){this.state='follow';draw()}const id=typeof m.id=='string'?m.id:'';if(alt&&id==cur?.id&&!m.play)return;if(alt&&id==cur?.id)return open(cur);if(id!=(cur?.id||''))location.hash=SONGS.some(s=>s.id==id)?id:'';
   const n=performance.now(),t=+m.t||0,est=time();if(m.play!==base.play||m.rate!==base.rate||Math.abs(t-est)>.25)base={t,at:n,rate:+m.rate||1,play:!!m.play};else base={t:est+(t-est)*.2,at:n,rate:base.rate,play:base.play};chase()}};
 setInterval(()=>{if(net.cons.length)net.send();if(net.follow&&net.state=='follow'&&performance.now()-net.last>5000){net.state='lost';base.play=false;chase();draw()}},400);
 /* keep the muted picture on this phone level with the other phone */
-let jump=0;function chase(){if(!net.follow||!yt?.getPlayerState)return;const st=yt.getPlayerState(),t=time();if(yt.getPlaybackRate()!=base.rate)yt.setPlaybackRate(base.rate);
+let jump=0;function chase(){if(!net.follow||alt||!yt?.getPlayerState)return;const st=yt.getPlayerState(),t=time();if(yt.getPlaybackRate()!=base.rate)yt.setPlaybackRate(base.rate);
  if(base.play){if(st!=1&&st!=3)yt.playVideo();const d=yt.getCurrentTime()-t;if(Math.abs(d)>.5&&performance.now()-jump>3000){jump=performance.now();yt.seekTo(t+.25,true)}}else if(st==1||st==3)yt.pauseVideo()}
 function draw(){const s=net.state,url=location.origin+location.pathname+'?join='+net.code,n=net.cons.length;
  $('link').innerHTML=s=='host'?`<h3>${n?'Linked with '+(n==1?'the other phone':n+' phones'):'Waiting for the other phone'}</h3>${n?'<p>Pick a song here. The sound comes from this phone, and the other phone follows.</p>':`<p>Send the other phone this link, or type the code there.</p><p class="code">${net.code}</p>`}<div class="row">${n?'':'<button class="main" data-l="share">Send the link</button>'}<button data-l="stop">Stop linking</button></div>`
@@ -143,7 +128,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(d.p)press();
  if(d.s&&yt?.seekTo){const t=+d.s?Math.max(0,yt.getCurrentTime()+ +d.s):0;yt.seekTo(t,true);if(!+d.s)yt.playVideo();scrollTo(0,0)}
  if(d.v){view=+d.v;put('v',view);show()}
- if(d.m){mode=+d.m;put('m',mode);notes();show()}
+ if(d.w){alt=d.w=='x'?null:REAL[cur.id].v[+d.w];open(cur,alt)}
  if(d.r&&yt?.setPlaybackRate){yt.setPlaybackRate(+d.r);setTimeout(()=>{tick();show()},300)}
  if(d.n){nudge=Math.round((nudge+ +d.n)*10)/10;put('n-'+cur.id,nudge);show()}
  if(b.id=='back'){if(net.follow){net.stop()}location.hash=''}});

@@ -1,0 +1,21 @@
+/* n: note, v: [YouTube id, button text, channel], s: Songsterr tab number */
+const REAL={
+'hear-you-me':{s:10243,v:[['APp-QoQvxwk','Chords lesson','Guitar Legend'],['hWVwG9spkLw','Moving tab','World Music Tablature']]},
+'country-roads':{s:71885,v:[['Kkz1rujsuFc','Chords and strumming','GuitarZero2Hero Express'],['FwqOCYMusRM','Beginner play-along with words','Planet Guitar']]},
+'heavens-door':{s:69238,v:[['gp1cdMX5Slo','Chords and strumming','GuitarZero2Hero Express']]},
+'horse-no-name':{s:25201,v:[['YirmKgJ0h44','Chords and strumming','GuitarZero2Hero Express'],['9kLkVR3_jxU','Moving tab','DadRock TABS']]},
+'let-it-be':{s:79,v:[['E1qyF7KqTao','Chords and strumming','GuitarZero2Hero Express'],['RTiJOnBby_o','Lead guitar tab','De Gaspari']]},
+'seen-the-rain':{s:351,v:[['Ee-UG7G4C3Y','Chords and strumming','GuitarZero2Hero Express'],['p5VY_0Ma690','Beginner play-along with words','Planet Guitar']]},
+'dreams':{s:23726,v:[['639DIA537yE','Chords and strumming','GuitarZero2Hero Express'],['Ppx6g-ODVls','All guitar parts with tab','Lex Guitar']]},
+'free-fallin':{s:15887,v:[['RUKNhiR_QTc','Chords and strumming','GuitarZero2Hero Express'],['lsrBlIBu7iY','Moving tab','DadRock TABS']]},
+'every-rose':{s:385,v:[['Wc82tdXftws','Chords and strumming','GuitarZero2Hero Express'],['N2CybsgBUq0','Moving tab','DadRock TABS']]},
+'500-miles':{s:78279,v:[['PXoHw_aPZ4w','Moving tab','My Guitar Method']]},
+'time-after-time':{s:66918,v:[['UcfIQYfbHdg','Moving tab','Romain CNC']]},
+'dont-stop-believin':{s:10681,v:[['6j3MKt6ojmA','Lead guitar tab','Juha Aitakangas']]},
+'our-lips-are-sealed':{s:37691,n:"The lesson is for the Go-Go's original, so it differs from this version. The Songsterr tab is for the Hilary Duff version.",v:[['YXMqKsIprGc','Easy lesson','Guitar Lessons Bobby Crispy']]},
+'ill-be':{s:33771,v:[['TWGzsIH618k','Chords and strumming','GuitarZero2Hero Express']]},
+'make-you-feel-my-love':{s:413341,v:[['YH_6caceDd0','Chords and strumming','GuitarZero2Hero Express']]},
+'what-dreams':{s:196868,v:[['yTjW1q_l5Cg','Chords lesson','strumlikenooneiswatching']]},
+'stand-by-me':{s:61064,v:[['FRNNMNbLcvc','Chords and strumming','GuitarZero2Hero Express']]},
+'shallow':{s:572243,v:[['11plqWEM8cc','Picking tab and chords','GuitarZero2Hero Express']]},
+'anywhere-but-here':{s:37697,v:[['J5qqHVEMc-8','Chords lesson','strumlikenooneiswatching']]}};
