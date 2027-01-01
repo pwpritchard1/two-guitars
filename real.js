@@ -1,5 +1,6 @@
 /* n: note, v: [YouTube id, button text, channel], s: Songsterr tab number */
 const REAL={
+'times-changin':{s:62942,v:[['Qw2mDG9TTQo','Chords and strumming','GuitarZero2Hero Express'],['ndrYlY0IHjY','Lesson with tab',"Mike's Music Method"]]},
 'hear-you-me':{s:10243,v:[['APp-QoQvxwk','Chords lesson','Guitar Legend'],['hWVwG9spkLw','Moving tab','World Music Tablature']]},
 'country-roads':{s:71885,v:[['Kkz1rujsuFc','Chords and strumming','GuitarZero2Hero Express'],['FwqOCYMusRM','Beginner play-along with words','Planet Guitar']]},
 'heavens-door':{s:69238,v:[['gp1cdMX5Slo','Chords and strumming','GuitarZero2Hero Express']]},
