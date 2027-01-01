@@ -64,7 +64,7 @@ function dia(n){const f=[...F[n]].map(c=>c=='x'?-1:+c),mx=Math.max(...f),base=mx
 const capo=k=>k?'capo '+k:'no capo',lift=(s,t)=>s.up&&t>=s.up?1:0;
 let cur=null,yt=null,ready=null,view=get('v',0),nudge=0,idx=-2,raf=0,base={t:0,at:0,rate:1,play:false},last=-1;
 /* ---------- the list ---------- */
-function home(){const g=[['70s','70s'],['80s','80s'],['mov','From the movies']];$('list').innerHTML=g.map(([k,n])=>`<h2>${n}</h2><ul>${SONGS.filter(s=>s.g==k).map(s=>`<li><a href="#${s.id}"><b>${esc(s.t)}</b><span class="soft">${esc(s.a)}${s.f?', '+esc(s.f):''}${s.sing?'. The singer is on this one':''}</span></a></li>`).join('')}</ul>`).join('')}
+function home(){const g=[['60s','60s'],['70s','70s'],['80s','80s'],['mov','From the movies']];$('list').innerHTML=g.filter(([k])=>SONGS.some(s=>s.g==k)).map(([k,n])=>`<h2>${n}</h2><ul>${SONGS.filter(s=>s.g==k).map(s=>`<li><a href="#${s.id}"><b>${esc(s.t)}</b><span class="soft">${esc(s.a)}${s.f?', '+esc(s.f):''}${s.sing?'. The singer is on this one':''}</span></a></li>`).join('')}</ul>`).join('')}
 /* ---------- the video ---------- */
 function api(){return ready=ready||new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ready=null;no()};document.head.append(s)})}
 const say=t=>{$('msg').hidden=!t;$('msg').textContent=t||''};
